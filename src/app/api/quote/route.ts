@@ -181,26 +181,12 @@ export async function POST(request: Request) {
       },
       estimateSummaryFor(data),
     );
-    try {
-      const resend = new Resend(apiKey);
-      const { data: sent, error } = await resend.emails.send({
-        from,
-        to,
-        subject: email.subject,
-        text: email.text,
-        ...(email.replyTo ? { replyTo: email.replyTo } : {}),
-      });
-      if (error || !sent) {
-        logAttempt("send_failed", { source: data.source, reason: error?.name ?? "no_data" });
-      } else {
-        emailOk = true;
-        logAttempt("sent", { source: data.source, service: data.service, id: sent.id });
-      }
-    } catch (error) {
-      logAttempt("send_failed", {
-        source: data.source,
-        reason: error instanceof Error ? error.name : "unknown",
-      });
+    const result = await sendQuoteEmail(email, { from, to }, new Resend(apiKey));
+    if (result.ok) {
+      emailOk = true;
+      logAttempt("sent", { source: data.source, service: data.service, id: result.id });
+    } else {
+      logAttempt("send_failed", { source: data.source, reason: result.reason });
     }
   }
 
