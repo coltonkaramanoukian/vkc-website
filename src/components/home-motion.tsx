@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { attachReelFocus } from "@/lib/reel-focus";
 
 /**
  * The home page's scroll motion (run 5, brand/BRAND.md "Motion"). Everything
@@ -177,10 +178,12 @@ export function HomeMotion() {
         });
       };
       document.addEventListener("click", onAnchor);
+      const detachReel = attachReelFocus({ doc: document, win: window, ScrollTrigger, lenis });
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh);
 
       cleanup = () => {
+        detachReel();
         window.removeEventListener("load", refresh);
         document.removeEventListener("click", onAnchor);
         observer.disconnect();
