@@ -22,6 +22,7 @@
     "check:clicks": "node scripts/click-through.ts",
     "shots": "node scripts/screenshots.ts",
     "proof:diff": "node scripts/proof-diff.ts",
+    "proof:quote": "node scripts/prove-quote.ts",
     "proof:parity": "node scripts/proof-parity.ts",
     "lighthouse": "node scripts/lighthouse.ts",
     "first-load-js": "node scripts/first-load-js.ts",
