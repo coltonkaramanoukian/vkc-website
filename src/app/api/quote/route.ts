@@ -12,6 +12,7 @@ import {
 } from "@/lib/quote/forward";
 import { clientIp, createRateLimiter } from "@/lib/quote/rate-limit";
 import { isHoneypotFilled, validateQuote, type QuoteRequest } from "@/lib/quote/validate";
+import { sendQuoteEmail } from "@/lib/quote/send";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
