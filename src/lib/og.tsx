@@ -5,18 +5,18 @@ import { WORDMARK_PATHS, WORDMARK_VIEWBOX } from "@/components/wordmark-data";
 import { OG_SIZE } from "@/lib/og-keys";
 
 /** Open Graph card: the wordmark, one headline, the fill line. */
-const INK = "#15171a";
-const FLOOR = "#edeff2";
-const LABEL = "#ffffff";
-const HAIRLINE = "#c7ccd3";
+const INK = "#eeede8";
+const FLOOR = "#0b0c0e";
+const HAIRLINE = "#2c3037";
+const QC = "#f0b323";
 const FONT_DIR = join(process.cwd(), "brand/fonts/ttf/static");
 const WORDMARK_WIDTH = 440;
 
 /** Display size steps down as the headline gets longer, so it never overflows. */
 function headlineSize(text: string): number {
-  if (text.length <= 40) return 78;
-  if (text.length <= 64) return 62;
-  return 50;
+  if (text.length <= 40) return 96;
+  if (text.length <= 64) return 78;
+  return 60;
 }
 
 export async function renderOgImage(headline: string): Promise<ImageResponse> {
@@ -30,7 +30,7 @@ export async function renderOgImage(headline: string): Promise<ImageResponse> {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: FLOOR, padding: 48 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: FLOOR, padding: "64px 72px" }}>
         <div
           style={{
             display: "flex",
@@ -38,9 +38,6 @@ export async function renderOgImage(headline: string): Promise<ImageResponse> {
             justifyContent: "space-between",
             width: "100%",
             height: "100%",
-            background: LABEL,
-            border: `4px solid ${INK}`,
-            padding: "52px 60px",
           }}
         >
           {/* eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element -- ImageResponse renders satori, not the DOM */}
@@ -50,7 +47,8 @@ export async function renderOgImage(headline: string): Promise<ImageResponse> {
               style={{
                 fontFamily: "Archivo Display",
                 fontSize: headlineSize(headline),
-                lineHeight: 1.04,
+                lineHeight: 0.98,
+                textTransform: "uppercase",
                 letterSpacing: -1,
                 color: INK,
                 maxWidth: 1000,
@@ -59,7 +57,7 @@ export async function renderOgImage(headline: string): Promise<ImageResponse> {
               {headline}
             </div>
             <div style={{ display: "flex", alignItems: "center", marginTop: 36 }}>
-              <div style={{ width: 120, height: 8, background: INK }} />
+              <div style={{ width: 160, height: 10, background: QC }} />
               <div style={{ flexGrow: 1, height: 2, background: HAIRLINE }} />
             </div>
           </div>
