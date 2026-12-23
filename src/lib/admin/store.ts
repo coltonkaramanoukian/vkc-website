@@ -163,3 +163,17 @@ export async function readCollectionCurrent(file: string): Promise<unknown[]> {
   }
   throw new Error("No content store is configured.");
 }
+
+/**
+ * Read one section's current value: when persistenceMode() is "none" return the
+ * bundled copy (no store), otherwise readDocumentCurrent with bundled as fallback.
+ */
+export async function readSectionCurrent(file: string, bundled: unknown): Promise<unknown> {
+  const mode = persistenceMode();
+  if (mode === "none") return bundled;
+  try {
+    return (await readDocumentCurrent(file)) ?? bundled;
+  } catch {
+    return bundled;
+  }
+}

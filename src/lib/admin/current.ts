@@ -8,7 +8,7 @@ import { capabilities, clientsForDisplay, contact } from "../content.ts";
 import { coercePricing, pricing, type Pricing } from "../estimator/pricing.ts";
 import { allTestimonials, type Testimonial } from "../testimonials/testimonials.ts";
 import type { Section } from "./sections.ts";
-import { persistenceMode, readCollectionCurrent, readDocumentCurrent, readSectionFromDisk } from "./store.ts";
+import { persistenceMode, readCollectionCurrent, readDocumentCurrent, readSectionCurrent } from "./store.ts";
 
 function bundled(section: Section): unknown {
   switch (section.id) {
@@ -22,14 +22,7 @@ function bundled(section: Section): unknown {
 }
 
 export async function currentContent(section: Section): Promise<unknown> {
-  if (persistenceMode() === "fs") {
-    try {
-      return await readSectionFromDisk(section.file);
-    } catch {
-      // Fall through to the bundled copy if the file can't be read.
-    }
-  }
-  return bundled(section);
+  return readSectionCurrent(section.file, bundled(section));
 }
 
 /** The current article collection for the editor: fresh from the store, else the bundle. */
