@@ -146,10 +146,15 @@ function prepareList(section: Extract<Section, { kind: "list" }>, items: unknown
 
   items.forEach((raw, index) => {
     const entry = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
-    const name = coerceString(entry.name);
-    if (!name) return; // a nameless row is an empty row — dropped, not an error.
-
     const push = (path: string, message: string) => errors.push({ path, index, message });
+    const name = coerceString(entry.name);
+    if (!name) {
+      const hasOtherText = coerceString(entry.url) || coerceLocalized(entry["quote.text"]).en || coerceLocalized(entry["quote.text"]).fr || coerceString(entry["quote.name"]) || coerceLocalized(entry["quote.role"]).en || coerceLocalized(entry["quote.role"]).fr || coerceLocalized(entry.caseStudy).en || coerceLocalized(entry.caseStudy).fr;
+      if (hasOtherText) {
+        push("name", "Add the client's name, or remove this row.");
+      }
+      return;
+    }
     for (const problem of constitutionProblems(name, ["en", "fr"])) push("name", problem);
 
     const client: Record<string, unknown> = { name, approved: entry.approved === true };

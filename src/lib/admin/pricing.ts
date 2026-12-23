@@ -68,7 +68,24 @@ function quoteService(value: unknown): QuoteService {
 function prepareService(raw: unknown, prefix: string, push: (e: FieldError) => void): PricingService | null {
   const object = asObject(raw);
   const id = typeof object.id === "string" ? object.id.trim() : "";
-  if (!id) return null; // an id-less row is an empty row — dropped, not an error.
+  if (!id) {
+    const hasLabel = typeof object.name === "object" && object.name
+      ? (label(object.name)).en || (label(object.name)).fr
+      : false;
+    const hasUnitLabel = typeof object.unitLabel === "object" && object.unitLabel
+      ? (label(object.unitLabel)).en || (label(object.unitLabel)).fr
+      : false;
+    const hasQuantityLabel = typeof object.quantityLabel === "object" && object.quantityLabel
+      ? (label(object.quantityLabel)).en || (label(object.quantityLabel)).fr
+      : false;
+    const ratePerUnit = coerceNumber(object.ratePerUnit);
+    const setupFee = coerceNumber(object.setupFee);
+    const minimum = coerceNumber(object.minimum);
+    if (hasLabel || hasUnitLabel || hasQuantityLabel || (ratePerUnit !== null && ratePerUnit > 0) || (setupFee !== null && setupFee > 0) || (minimum !== null && minimum > 0)) {
+      push({ path: `${prefix}.id`, message: "Give this row an id, or remove it." });
+    }
+    return null;
+  }
   if (!SLUG.test(id)) push({ path: `${prefix}.id`, message: "Use lowercase letters, numbers and hyphens only." });
 
   return {
@@ -91,7 +108,13 @@ function prepareOption(
 ): PricingOption | null {
   const object = asObject(raw);
   const id = typeof object.id === "string" ? object.id.trim() : "";
-  if (!id) return null;
+  if (!id) {
+    const nameValue = label(object.name);
+    if (nameValue.en || nameValue.fr) {
+      push({ path: `${prefix}.id`, message: "Give this row an id, or remove it." });
+    }
+    return null;
+  }
   if (!SLUG.test(id)) push({ path: `${prefix}.id`, message: "Use lowercase letters, numbers and hyphens only." });
 
   const kind: OptionKind = (OPTION_KINDS as readonly string[]).includes(object.kind as string)
