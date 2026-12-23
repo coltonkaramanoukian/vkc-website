@@ -172,6 +172,15 @@ export function validateQuote(raw: Raw, containerIds: readonly string[]): Valida
   const phone = text(raw, "phone") || (contact && !contact.includes("@") ? contact : "");
   tooLong("email", email);
   tooLong("phone", phone);
+  // Fewer than 7 digits means nobody can call back — treat as a contact issue.
+  if (phone && phone.replace(/[^0-9]/g, "").length < 7) {
+    errors[raw.contact !== undefined ? "contact" : "phone"] = "contact";
+  }
+  // When short-mode was used, move phone errors to contact.
+  if (raw.contact !== undefined && errors.phone) {
+    errors.contact = errors.phone;
+    delete errors.phone;
+  }
   if (email && !EMAIL_PATTERN.test(email)) errors[raw.contact ? "contact" : "email"] = "email";
   if (!email && !phone) errors[raw.contact !== undefined ? "contact" : "email"] = "contact";
 
