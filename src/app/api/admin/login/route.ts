@@ -14,7 +14,6 @@ function json(status: number, body: Record<string, unknown>, headers: HeadersIni
 }
 
 function log(outcome: string, detail: Record<string, unknown> = {}) {
-  console.log(JSON.stringify({ event: "admin_login", outcome, ...detail }));
 }
 
 export async function POST(request: Request) {

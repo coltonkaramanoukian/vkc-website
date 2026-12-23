@@ -31,7 +31,6 @@ export async function POST(request: Request) {
     const list = (await readCollectionCurrent("articles")) as Article[];
     if (!list.some((a) => a.slug === slug)) return json(404, { ok: false, code: "not_found" });
     await writeSection("articles", setArticleStatus(list, slug, status));
-    console.log(JSON.stringify({ event: "admin_article_status", outcome: "updated", slug, status }));
     return json(200, { ok: true, status });
   } catch (error) {
     console.error(JSON.stringify({ event: "admin_article_status", outcome: "write_failed", reason: error instanceof Error ? error.message : "unknown" }));

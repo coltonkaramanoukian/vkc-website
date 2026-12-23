@@ -28,7 +28,6 @@ export async function POST(request: Request) {
   try {
     const list = (await readCollectionCurrent("articles")) as Article[];
     await writeSection("articles", removeArticle(list, slug));
-    console.log(JSON.stringify({ event: "admin_article_delete", outcome: "deleted", slug }));
     return json(200, { ok: true });
   } catch (error) {
     console.error(JSON.stringify({ event: "admin_article_delete", outcome: "write_failed", reason: error instanceof Error ? error.message : "unknown" }));
