@@ -5,7 +5,8 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-const INK = "#15171a";
+const INK = "#eeede8";
+const QC = "#f0b323";
 
 export default function AppleIcon() {
   return new ImageResponse(
@@ -16,7 +17,7 @@ export default function AppleIcon() {
           height: "100%",
           display: "flex",
           alignItems: "flex-end",
-          background: "#ffffff",
+          background: "#0b0c0e",
           padding: 24,
         }}
       >
@@ -31,8 +32,8 @@ export default function AppleIcon() {
             justifyContent: "flex-end",
           }}
         >
-          <div style={{ height: 14, background: INK, margin: "0 -10px" }} />
-          <div style={{ height: 44, background: INK, margin: "6px 12px 12px" }} />
+          <div style={{ height: 14, background: QC, margin: "0 -10px" }} />
+          <div style={{ height: 44, background: QC, margin: "6px 12px 12px" }} />
         </div>
       </div>
     ),
